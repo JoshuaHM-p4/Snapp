@@ -15,7 +15,7 @@ It generates three new Testnet keys into `~/.snapp-roles-demo-1107.txt` (outside
 The keys used on Nov 6 were exposed and must not be reused. Generate three new Testnet accounts and fund them:
 
 ```bash
-cd ~/CODE/proj/agentpay-starter
+cd ~/CODE/proj/snapp   # your clone of the repo
 node --input-type=module -e "import {Keypair} from '@stellar/stellar-sdk';for(const r of ['owner','agent','merchant']){const k=Keypair.random();console.log(r,k.publicKey(),k.secret())}" > ~/.snapp-roles-$(date +%m%d).txt
 chmod 600 ~/.snapp-roles-*.txt && cat ~/.snapp-roles-*.txt        # keep this file OUTSIDE the repo
 for k in <ownerPub> <agentPub> <merchantPub>; do curl -s "https://friendbot.stellar.org?addr=$k" >/dev/null && echo funded $k; done
