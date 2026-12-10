@@ -1,11 +1,11 @@
 # Application pages and routes
 
 ## Current scaffold routes
-These are existing scaffold descriptions, not implemented cutoff or payroll capabilities.
+The overview uses live Stellar Testnet data. Other workflow screens remain previews; they are not implemented cutoff or payroll capabilities.
 
 | URL | Audience | Scaffold purpose | Current status |
 |---|---|---|---|
-| `/` | Admin demo | Topline contracts, developer allocation, project list | Implemented read-only |
+| `/app` | All visitors and wallet roles | Current Stellar Testnet ledger, published role-wallet balances and recent transactions; connected-wallet/public-address lookup and refresh | Implemented read-only live overview |
 | `/projects` | Admin demo | Project list and quick status | Implemented read-only |
 | `/projects/:id` | Admin demo | Milestones, dates, acceptance evidence, agent preview | Implemented preview |
 | `/invoices` | Admin demo | Invoice snapshots and values | Implemented sample list |
@@ -14,6 +14,9 @@ These are existing scaffold descriptions, not implemented cutoff or payroll capa
 | `/settings` | Admin | Account/network/Noir extension/Velo keys (status only) | Placeholder |
 | `/checkout/success` | Client | Payment submitted acknowledgment, *not* paid confirmation | Placeholder |
 | `/checkout/cancel` | Client | Canceled checkout | Placeholder |
+
+The overview's values come from `GET /api/stellar/dashboard`, backed by fixed Testnet Horizon reads. It does not display fictional employee/hour/PHP totals, manufactured trends or static proof as current activity. Account roles describe published configuration, not chain-verified job titles. Unfunded accounts, provider failures and missing history have explicit states; unknown balances are not shown as zero. Public-address inspection needs no signing and never moves funds.
+
 
 ## Target routes (all pending; require authentication and role scoping)
 Snapp connects payment preparation and transparency to Proyekto; it does not replace Proyekto projects, tasks, docs, progress, roadmaps, Gantt or invoicing. Reference linking/import is proposed, not a verified live integration.

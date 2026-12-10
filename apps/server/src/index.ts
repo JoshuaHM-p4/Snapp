@@ -7,6 +7,7 @@ import {createCheckout,retrievePaymentIntent,verifyVeloWebhook} from './payments
 import {getProjects} from './store.js';
 import {CollectionStore} from './collections.js';
 import {RunStore} from './runs.js';
+import {createStellarDashboardHandler,createStellarDashboardService} from './stellar.js';
 import {authConfigFromEnv,buildChallenge,clearCookieHeader,cookieHeader,issueSession,requireRole,sessionMiddleware,verifyChallenge} from './auth.js';
 const collections=new CollectionStore();
 const runs=new RunStore();
@@ -41,6 +42,7 @@ const auth=(req:express.Request,res:express.Response,next:express.NextFunction)=
 // Why the last Velo delivery was rejected (reason, content type, body size); never the body or signature. Admin only.
 app.get('/api/webhooks/velo/diagnostics',auth,(_req,res)=>res.json({lastRejection:lastWebhookRejection}));
 app.get('/api/health',(_req,res)=>res.json({ok:true,network:'testnet',demoMode:process.env.DEMO_MODE!=='false'}));
+app.get('/api/stellar/dashboard',createStellarDashboardHandler(createStellarDashboardService(runs)));
 // ── Wallet sign-in (SEP-10 style) ───────────────────────────────────────────────────────────────────
 app.use(sessionMiddleware(authCfg));
 const authEnabled:express.RequestHandler=(_req,res,next)=>authCfg?next():res.status(503).json({error:'Wallet sign-in is not configured on this server'});

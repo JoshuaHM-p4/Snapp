@@ -37,10 +37,13 @@ type NavItem = { to: string; label: string; Icon: LucideIcon; end?: boolean; age
 type NavGroup = { name: string; items: NavItem[]; role?: SessionRole };
 const groups: NavGroup[] = [
   {
+    name: "Network",
+    items: [{ to: "/app", label: "Overview", Icon: LayoutDashboard, end: true }],
+  },
+  {
     name: "Owner",
     role: "owner",
     items: [
-      { to: "/app", label: "Overview", Icon: LayoutDashboard, end: true },
       { to: "/app/runs", label: "Your runs", Icon: Wallet, roleOnly: true },
       { to: "/app/cutoffs", label: "Cutoff review", Icon: ListChecks },
       { to: "/app/results", label: "Recipient results", Icon: ScrollText },
@@ -183,7 +186,7 @@ function Shell() {
           <Link to="/" className="s-topbar-logo" aria-label="Snapp home">
             <SnappLogo release="var(--logo-release)" className="s-wordmark" />
           </Link>
-          <span className="s-topbar-context">Demo workspace</span>
+          <span className="s-topbar-context">Testnet &amp; preview workspace</span>
           <div className="s-topbar-right">
             <TestnetBadge />
             <Account onConnect={openConnect} />
@@ -232,8 +235,8 @@ function Shell() {
           ))}
           <div className="s-nav-foot">
             <p>
-              Fictional demo data. No real funds, payroll records or bank access. Money-moving
-              steps are Stellar Testnet only.
+              Overview shows live Stellar Testnet data. Other workflow screens include previews;
+              they are not live payroll or bank access.
             </p>
             <Link to="/" className="s-nav-back">
               <ArrowLeft size={14} aria-hidden="true" /> Back to snapp home
@@ -245,7 +248,7 @@ function Shell() {
             <div className="s-notice s-visitor-notice" role="status">
               <Wallet size={16} aria-hidden="true" />
               <div>
-                This wallet is not part of any recorded run. You can browse the demo.{" "}
+                This wallet is not part of any recorded run. You can browse the live overview and previews.{" "}
                 <Link to="/app/proof" className="s-link">
                   See the Testnet proof
                 </Link>

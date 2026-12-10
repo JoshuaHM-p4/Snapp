@@ -17,3 +17,36 @@ export type SessionRole = 'owner'|'developer'|'client'|'visitor';
 export interface Session {address:string;role:SessionRole;expiresAt:string}
 /** A run the signed-in address may see (owner of it, or paid by it). Derived from the uploaded evidence. */
 export interface RunView {id:string;digest:string;manifest:Pick<NoirManifest,'id'|'owner'|'agent'|'merchant'|'amountXlm'|'expiresAt'|'deviceHash'>;operations:NoirOperationRecord[];decisions:AutopilotDecisionRecord[];uploadedAt:string}
+
+/** Read-only Stellar Testnet overview. Every balance and transaction comes from Horizon, not fixtures or journal assertions. */
+export type StellarAccountRole = 'owner'|'agent'|'merchant'|'wallet';
+export interface StellarDashboardAccount {
+  address:string;
+  roles:StellarAccountRole[];
+  status:'active'|'unfunded'|'unavailable';
+  balanceXlm:string|null;
+  balanceError:string|null;
+  activityError:string|null;
+}
+export interface StellarDashboardTransaction {
+  hash:string;
+  ledger:number;
+  createdAt:string;
+  successful:boolean;
+  sourceAccount:string;
+  operationCount:number;
+  feeChargedStroops:string;
+  accounts:string[];
+}
+export interface StellarDashboard {
+  network:'testnet';
+  horizonUrl:string;
+  fetchedAt:string;
+  scope:'published'|'account';
+  ledger:{sequence:number;closedAt:string;baseFeeStroops:string}|null;
+  ledgerError:string|null;
+  accounts:StellarDashboardAccount[];
+  transactions:StellarDashboardTransaction[];
+  totalBalanceXlm:string|null;
+  omittedAccounts:number;
+}

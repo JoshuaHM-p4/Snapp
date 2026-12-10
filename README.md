@@ -25,6 +25,8 @@ Snapp targets cutoff preparation, manual owner review, employee pay transparency
 
 **Current status:** fictional milestone previews and Velo adapters remain, alongside separate controlled **local Noir Testnet tooling**. The local CLI supports exact owner-signed single-item consent, owner setup, agent authorization, merchant claim, SQLite reconciliation and **Snapp Autopilot**: a Payment Eligibility Engine (deterministic rules) plus a Payout Risk & Review Agent (Jev) that decides when an owner-approved item is executed through Noir. It is not an authenticated payroll workflow. Proyekto integration, cutoff review, client-evaluation history, employee statements, approved pay runs, RBAC and bank payouts are **not implemented**. Live Testnet proof: see [Testnet proof](#testnet-proof).
 
+**Live Stellar overview:** `/app` shows current Stellar Testnet ledger data, native-XLM wallet balances and recent on-chain transactions from Horizon. It defaults to the public owner/agent/merchant addresses in published run records, with lookup for a connected wallet or another public address. Refresh reads the network again; missing or failed reads remain explicit rather than falling back to fictional payroll figures or saved proof. Other review-workflow screens remain labelled previews. This is read-only Testnet activity, not company payroll, fiat balances or independently verified work.
+
 ### Target workflow
 1. Reference Proyekto projects, time entries and versioned deliverables. Record client comments, revision requests and acceptance against the evaluated version. Integration access still needs verification.
 2. Prepare the cutoff with submitted hours, agreed rates and output context. The owner manually reviews and approves hours per employee/project.
@@ -57,7 +59,7 @@ Commands: `assess` (read-only verdict, no signer) and `autopilot --live --confir
 ```mermaid
 flowchart LR
   subgraph web[apps/web]
-    UI[React dashboard: fixture projects, read-only preview]
+    UI[React: live Stellar overview and workflow previews]
   end
   subgraph server[apps/server]
     API[Express API]
@@ -71,6 +73,7 @@ flowchart LR
     JR[(noir-testnet.sqlite journal)]
   end
   UI --> API
+  API -->|read ledger, balances and transactions| Horizon[Stellar Testnet Horizon]
   API --> ELIG
   API -->|checkout| Velo[Velo Testnet]
   Velo -->|signed webhook| WH --> CS

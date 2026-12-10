@@ -38,6 +38,7 @@ Established alternatives for the company path exist (bank bulk-upload facilities
 - The agent runs from an operator shell (`npm run noir -- autopilot`). The web app reads a published copy of the journal (`data/runs/*.json`) and shows recorded runs; it never signs or moves money.
 - Client collections arrive through Velo checkout and signed webhooks, reconciled against Velo's API. Client money and payroll never mix; a paid invoice does not gate wages.
 - Hosting: web on Vercel, API on Render free tier (sleeps when idle, state resets on deploy; runs re-seed from the repo, sessions need a new sign-in).
+- The overview at `/app` reads current Stellar Testnet ledger, native-XLM balances and recent transactions through the server's fixed Horizon integration. Published role-wallet addresses are the default scope; connected-wallet and public-address inspection are read-only. Unknown data never falls back to fixtures. Work-review previews remain separate.
 
 ## Capabilities and Constraints
 
@@ -46,7 +47,7 @@ Implemented (Nov 2026):
 - Snapp Autopilot: Payment Eligibility Engine plus Jev as Payout Risk & Review Agent; verdicts EXECUTE, DEFER, ESCALATE, all logged with probabilities.
 - Velo: checkout creation, signature-verified webhooks, dedupe, status from Velo's API; `GET /api/collections`.
 - Wallet sign-in (SEP-10 challenge, Freighter and other Stellar wallets via Stellar Wallets Kit, Noir extension when installed); roles owner, developer, client, visitor from the manifest and collection addresses; owner "Your runs" and developer "Your payments" views.
-- Web workspace: overview, cutoff review with hold-to-snap approval, recipient results, payment agent, employee statement, projects, invoices and collections, developers, Testnet proof, settings. Review-workflow screens use labelled fictional data.
+- Web workspace: live Stellar Testnet overview with public-account lookup and refresh; cutoff review with hold-to-snap approval, recipient results, payment agent, employee statement, projects, invoices and collections, developers, Testnet proof and settings. Review-workflow screens still use labelled fictional data; the overview does not.
 
 Not implemented (target):
 - Proyekto connection and imported hours, deliverables, client evaluations.

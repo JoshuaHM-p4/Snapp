@@ -1,0 +1,137 @@
+.ov-search {
+  display: grid;
+  gap: 10px;
+}
+.ov-search label {
+  font-weight: 600;
+}
+.ov-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ov-search-controls input {
+  flex: 1 1 320px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.ov-search-controls input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.ov-snapshot-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ov-snapshot-line a,
+.ov-address {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--control-border);
+  text-underline-offset: 3px;
+}
+.ov-address {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ov-address svg,
+.ov-snapshot-line svg {
+  flex: none;
+}
+.ov-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px 0;
+  border-block: 1px solid var(--border);
+}
+.ov-summary h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ov-value {
+  margin: 8px 0;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ov-value span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.ov-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ov-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ov-list > li {
+  padding: 20px;
+}
+.ov-list > li + li {
+  border-top: 1px solid var(--border);
+}
+.ov-account {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.ov-account-main,
+.ov-transaction {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+.ov-account-balance {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ov-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.ov-row-title time {
+  color: var(--muted);
+  font-size: 14px;
+}
+.ov-status {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.ov-error {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ov-message {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .ov-summary { grid-template-columns: 1fr; }
+  .ov-search-controls input { flex-basis: 100%; }
+  .ov-list > li { padding: 16px; }
+}

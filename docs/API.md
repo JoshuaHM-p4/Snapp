@@ -5,6 +5,7 @@ Base local: `http://localhost:4000`. Routes tagged **implemented** are present i
 | Method | Path | Behavior | Auth |
 |---|---|---|---|
 | GET | `/api/health` | `{ok,network,demoMode}` | No |
+| GET | `/api/stellar/dashboard` | Current Stellar Testnet ledger, balances and recent transactions for public role wallets from recorded runs; optional `?account=G…` inspects one public address | none; read-only public chain data |
 | GET | `/api/projects` | Fictional project samples; **public demo only** | No |
 | GET | `/api/agent/preview/:projectId` | Pure deterministic hold/review/pay decision; **no payment** | No |
 | POST | `/api/payments/checkout` | Creates Velo Testnet checkout when `DEMO_MODE=false`; `{projectId, amountXlm}` | `Bearer ADMIN_API_TOKEN` |
@@ -17,6 +18,14 @@ Base local: `http://localhost:4000`. Routes tagged **implemented** are present i
 | GET | `/api/collections` | Client collections this server created through Velo (`Collection[]` type in `packages/shared`), with the status Velo last reported and the transaction hash from the verified event | none (fictional demo data) |
 | POST | `/api/collections/:id/reconcile` | Operator re-check for a missed or unreachable webhook: same `paymentIntents.retrieve` path, only for intents this server created; idempotent | `Bearer ADMIN_API_TOKEN` |
 | POST | `/api/webhooks/velo` | Raw-body HMAC verification, dedupe on `event.id` (SQLite), then `paymentIntents.retrieve` to set the collection status; a redelivery is a no-op, an unknown or unverifiable event never changes state | Velo signature |
+
+## Live Stellar overview
+`GET /api/stellar/dashboard` reads `https://horizon-testnet.stellar.org`, not project fixtures or stored transaction-status assertions. Without an account parameter it deduplicates the owner, agent and merchant public addresses in the server's published runs, reads at most 12 accounts and reports any omitted addresses. A single `account` parameter must be a valid Stellar Ed25519 public key; invalid input returns 400 before a provider request. The source and network cannot be overridden.
+
+The `StellarDashboard` response in `packages/shared/src/index.ts` includes the observation time, latest ledger, exact native-XLM balance strings, account states and newest 20 deduplicated transactions across the selected wallets. Transaction fees remain integer stroop strings. Refresh performs a new read; no fixture values or saved proof snapshots substitute for a provider response.
+
+An account not found on Testnet is `unfunded`, not a successful zero-balance lookup. Provider failures are `unavailable`; missing balances and incomplete totals remain null. Balance, history and ledger failures are reported separately so partial data stays useful without looking complete. An empty transaction window is not an all-time transaction count. These are network transactions, not inferred payroll receipts, Noir claim events or Velo collection confirmations. The endpoint never signs, submits, funds or creates an account.
+
 
 ## Current limitations (important)
 - HTTP routes remain a **fictional milestone preview and separate Velo collection demonstration**, not a cutoff/run API. A preview's `pay` decision is not boss approval of a payroll run or compensation advice; shared eligibility and already-submitted `paymentHash` checks remain unchanged.
